@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBCC - International Bureau of Button Clicking Certification</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Orbitron:wght@400;700;900&family=VT323&family=Playfair+Display:wght@700;900&family=Courier+Prime:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --govt-green: #0a3d0a;
+  --stamp-red: #c0392b;
+  --gold: #d4a017;
+  --paper: #f4e8c1;
+  --ink: #1a1a2e;
+  --neon-green: #39ff14;
+  --bureaucracy-gray: #7f8c8d;
+}
+
+body {
+  background: var(--ink);
+  color: #e0e0e0;
+  font-family: 'Courier Prime', monospace;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(180deg, #0d1b2a 0%, #1b2838 100%);
+  border-bottom: 4px double var(--gold);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.header::before, .header::after {
+  content: '★';
+  font-size: 30px;
+  color: var(--gold);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.header::before { left: 20px; }
+.header::after { right: 20px; }
+
+.govt-seal {
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background: radial-gradient(circle, #1a2a3a, #0d1b2a);
+  animation: sealPulse 3s ease-in-out infinite;
+  position: relative;
+}
+
+.govt-seal::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px dashed var(--gold);
+  border-radius: 50%;
+  animation: sealSpin 20s linear infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(212,160,23,0.3); }
+  50% { box-shadow: 0 0 25px rgba(212,160,23,0.6); }
+}
+
+@keyframes sealSpin {
+  to { transform: rotate(360deg); }
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 4vw, 28px);
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(212,160,23,0.3);
+}
+
+.header .subtitle {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--bureaucracy-gray);
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+/* Ticker */
+.ticker-wrap {
+  background: #0a0a0a;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  overflow: hidden;
+  height: 30px;
+}
+
+.ticker {
+  display: flex;
+  animation: tickerScroll 30s linear infinite;
+  white-space: nowrap;
+  height: 100%;
+  align-items: center;
+}
+
+.ticker span {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--neon-green);
+  padding: 0 40px;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Main container */
+.main-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Stats bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #0d1b2a, #162447);
+  border: 1px solid #2a3a5a;
+  border-radius: 4px;
+  padding: 12px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.stat-label {
+  font-family: 'VT323', monospace;
+  font-size: 11px;
+  color: var(--bureaucracy-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  color: var(--neon-green);
+  margin-top: 4px;
+  text-shadow: 0 0 8px rgba(57,255,20,0.4);
+}
+
+/* Clearance level */
+.clearance-badge {
+  text-align: center;
+  margin: 20px 0;
+  padding: 15px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(212,160,23,0.03) 10px,
+    rgba(212,160,23,0.03) 20px
+  );
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  position: relative;
+}
+
+.clearance-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--bureaucracy-gray);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.clearance-level {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  margin: 8px 0;
+  transition: all 0.5s;
+}
+
+.clearance-progress {
+  width: 100%;
+  height: 12px;
+  background: #0a0a0a;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px;
+  border: 1px solid #333;
+}
+
+.clearance-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.5s ease, background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.clearance-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; bottom: 0;
+  width: 200%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* THE BUTTON zone */
+.button-zone {
+  margin: 25px 0;
+  text-align: center;
+  perspective: 800px;
+}
+
+.button-pedestal {
+  display: inline-block;
+  padding: 30px 40px;
+  background: radial-gradient(ellipse at center, #162447, #0d1b2a);
+  border: 2px solid #2a3a5a;
+  border-radius: 20px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.pedestal-label {
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  color: var(--stamp-red);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* 3D Button */
+.the-button {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.the-button .btn-top {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b, #8b1a1a);
+  transform: translateZ(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 2px;
+  box-shadow: 
+    inset 0 -4px 8px rgba(0,0,0,0.3),
+    inset 0 4px 8px rgba(255,255,255,0.2),
+    0 0 30px rgba(192,57,43,0.4);
+  transition: all 0.1s;
+}
+
+.the-button .btn-side {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #8b1a1a, #5a0f0f);
+  transform: translateZ(0);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.the-button:active .btn-top {
+  transform: translateZ(4px);
+  box-shadow: 
+    inset 0 -2px 4px rgba(0,0,0,0.3),
+    inset 0 2px 4px rgba(255,255,255,0.1),
+    0 0 50px rgba(192,57,43,0.8);
+}
+
+.the-button:hover .btn-top {
+  box-shadow: 
+    inset 0 -4px 8px rgba(0,0,0,0.3),
+    inset 0 4px 8px rgba(255,255,255,0.2),
+    0 0 50px rgba(192,57,43,0.6),
+    0 0 80px rgba(192,57,43,0.3);
+}
+
+/* Ring around button */
+.button-ring {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 2px dashed var(--gold);
+  animation: ringRotate 10s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes ringRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Click effect */
+.click-particle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 20px;
+  animation: particleFly 1s ease-out forwards;
+  z-index: 1000;
+}
+
+@keyframes particleFly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0) rotate(720deg); }
+}
+
+/* Event log */
+.event-log {
+  background: #000;
+  border: 1px solid #1a3a1a;
+  border-radius: 4px;
+  padding: 10px;
+  margin: 20px 0;
+  max-height: 180px;
+  overflow-y: auto;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+}
+
+.event-log .log-title {
+  color: var(--neon-green);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #1a3a1a;
+  padding-bottom: 4px;
+}
+
+.event-log .log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid #0a1a0a;
+  color: #7fba7f;
+  animation: logFade 0.3s ease;
+}
+
+.log-entry .timestamp {
+  color: #4a6a4a;
+}
+
+.log-entry.warning { color: #ffa500; }
+.log-entry.error { color: #ff4444; }
+.log-entry.success { color: var(--neon-green); }
+.log-entry.classified { color: var(--stamp-red); }
+
+@keyframes logFade {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Challenges section */
+.challenges {
+  margin: 20px 0;
+}
+
+.challenge-card {
+  background: linear-gradient(135deg, #0d1b2a, #1a2744);
+  border: 1px solid #2a3a5a;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.challenge-card:hover {
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.challenge-card.locked {
+  opacity: 0.5;
+  filter: grayscale(0.5);
+}
+
+.challenge-card.locked::after {
+  content: '🔒 CLASSIFIED';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-family: 'Special Elite', cursive;
+  font-size: 24px;
+  color: var(--stamp-red);
+  text-shadow: 0 0 10px rgba(192,57,43,0.5);
+  letter-spacing: 4px;
+  z-index: 2;
+}
+
+.challenge-card.completed {
+  border-color: var(--neon-green);
+}
+
+.challenge-card.completed::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 0; height: 0;
+  border-top: 40px solid var(--neon-green);
+  border-left: 40px solid transparent;
+}
+
+.challenge-card.completed::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.challenge-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+.challenge-desc {
+  font-size: 13px;
+  color: var(--bureaucracy-gray);
+}
+
+.challenge-btn {
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--stamp-red), #8b1a1a);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.challenge-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(192,57,43,0.5);
+}
+
+.challenge-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: linear-gradient(135deg, #0d1b2a, #162447);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.5) rotateX(20deg); opacity: 0; }
+  to { transform: scale(1) rotateX(0); opacity: 1; }
+}
+
+.modal h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.modal p {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--bureaucracy-gray);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Challenge specific UI */
+.speed-test-area {
+  padding: 20px;
+}
+
+.speed-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--neon-green);
+  background: rgba(57,255,20,0.1);
+  color: var(--neon-green);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  cursor: pointer;
+  transition: all 0.1s;
+  margin: 10px;
+}
+
+.speed-btn:active {
+  transform: scale(0.9);
+  background: rgba(57,255,20,0.3);
+}
+
+.timer-display {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  color: var(--stamp-red);
+  margin: 15px 0;
+  text-shadow: 0 0 20px rgba(192,57,43,0.5);
+}
+
+/* Precision test */
+.precision-area {
+  width: 100%;
+  height: 250px;
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  margin: 15px 0;
+}
+
+.precision-target {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--neon-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.precision-target::before {
+  content: '+';
+  color: var(--neon-green);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Patience test */
+.patience-bar {
+  width: 100%;
+  height: 40px;
+  background: #0a0a0a;
+  border: 2px solid #333;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+  position: relative;
+}
+
+.patience-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--stamp-red), var(--gold), var(--neon-green));
+  width: 0%;
+  transition: width 0.1s linear;
+  border-radius: 20px;
+  position: relative;
+}
+
+.patience-text {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--bureaucracy-gray);
+  margin: 10px 0;
+}
+
+/* Rhythm test */
+.rhythm-indicator {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 20px auto;
+  border: 4px solid var(--gold);
+  transition: all 0.15s;
+}
+
+.rhythm-indicator.on {
+  background: radial-gradient(circle, var(--gold), #8a6a10);
+  box-shadow: 0 0 40px rgba(212,160,23,0.6);
+}
+
+.rhythm-indicator.off {
+  background: rgba(212,160,23,0.1);
+}
+
+.rhythm-score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+/* Morse code */
+.morse-display {
+  font-family: 'VT323', monospace;
+  font-size: 36px;
+  color: var(--neon-green);
+  letter-spacing: 8px;
+  margin: 15px 0;
+  min-height: 50px;
+}
+
+.morse-btn {
+  width: 120px;
+  height: 80px;
+  background: linear-gradient(180deg, #333, #1a1a1a);
+  border: 2px solid #555;
+  border-radius: 8px;
+  color: var(--neon-green);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.05s;
+  margin: 10px;
+}
+
+.morse-btn:active {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, #555, #333);
+  border-color: var(--neon-green);
+  box-shadow: 0 0 15px rgba(57,255,20,0.3);
+}
+
+/* Certificate */
+.certificate-zone {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.certificate {
+  background: linear-gradient(135deg, #f4e8c1, #e8d9a0);
+  border: 8px double var(--gold);
+  border-radius: 4px;
+  padding: 40px 30px;
+  color: var(--ink);
+  position: relative;
+  transform: rotate(-1deg);
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.5);
+  display: none;
+}
+
+.certificate.visible {
+  display: block;
+  animation: certReveal 1s ease-out;
+}
+
+@keyframes certReveal {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to { transform: scale(1) rotate(-1deg); opacity: 1; }
+}
+
+.certificate .watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  color: rgba(212,160,23,0.08);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.certificate h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--govt-green);
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.certificate .cert-subtitle {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--bureaucracy-gray);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.certificate .cert-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--stamp-red);
+  margin: 20px 0;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 5px;
+  display: inline-block;
+}
+
+.certificate .cert-body {
+  font-family: 'Special Elite', cursive;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.certificate .stamp {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--stamp-red);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(15deg);
+  font-family: 'Special Elite', cursive;
+  color: var(--stamp-red);
+  font-size: 10px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.stamp .stamp-emoji { font-size: 24px; }
+
+/* Achievement popup */
+.achievement-popup {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 8000;
+  transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 30px rgba(212,160,23,0.3);
+}
+
+.achievement-popup.show {
+  top: 20px;
+}
+
+.achievement-popup .ach-icon {
+  font-size: 32px;
+}
+
+.achievement-popup .ach-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.achievement-popup .ach-name {
+  font-size: 14px;
+  color: white;
+  margin-top: 2px;
+}
+
+/* Fun extras */
+.fun-facts {
+  margin: 20px 0;
+  padding: 15px;
+  background: linear-gradient(135deg, rgba(13,27,42,0.8), rgba(22,36,71,0.8));
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  font-family: 'Special Elite', cursive;
+  font-size: 14px;
+  color: var(--bureaucracy-gray);
+}
+
+.fun-facts .fact-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #1a1a2e;
+  margin-top: 30px;
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: #333;
+}
+
+/* 3D Trophy */
+.trophy-container {
+  perspective: 600px;
+  margin: 20px auto;
+  width: 100px;
+  height: 120px;
+  display: none;
+}
+
+.trophy-container.visible {
+  display: block;
+}
+
+.trophy-3d {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: trophySpin 4s ease-in-out infinite;
+  position: relative;
+}
+
+@keyframes trophySpin {
+  0% { transform: rotateY(0deg); }
+  25% { transform: rotateY(20deg) rotateX(5deg); }
+  50% { transform: rotateY(0deg); }
+  75% { transform: rotateY(-20deg) rotateX(-5deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+.trophy-3d .cup {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 70px;
+  filter: drop-shadow(0 5px 15px rgba(212,160,23,0.5));
+}
+
+/* Combo counter */
+.combo-display {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--stamp-red);
+  text-shadow: 0 0 20px rgba(192,57,43,0.6);
+  opacity: 0;
+  transition: all 0.2s;
+  z-index: 7000;
+  pointer-events: none;
+}
+
+.combo-display.show {
+  opacity: 1;
+  animation: comboPop 0.3s ease-out;
+}
+
+@keyframes comboPop {
+  0% { transform: scale(2); }
+  50% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
+
+/* Confetti */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  z-index: 9000;
+  pointer-events: none;
+  animation: confettiFall 3s ease-in forwards;
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+/* Name input */
+.name-input {
+  background: rgba(0,0,0,0.5);
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  padding: 10px 15px;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  text-align: center;
+  width: 80%;
+  max-width: 300px;
+  outline: none;
+}
+
+.name-input::placeholder {
+  color: rgba(212,160,23,0.3);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* Warning tape */
+.warning-tape {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--gold),
+    var(--gold) 10px,
+    var(--ink) 10px,
+    var(--ink) 20px
+  );
+  height: 8px;
+  margin: 20px 0;
+}
+
+/* Section headers */
+.section-header {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--gold);
+  text-align: center;
+  margin: 25px 0 15px;
+  position: relative;
+}
+
+.section-header::before,
+.section-header::after {
+  content: '—';
+  padding: 0 10px;
+  color: var(--bureaucracy-gray);
+}
+
+/* Shake animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.shake { animation: shake 0.5s; }
+
+/* Denied stamp */
+.denied-stamp {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-20deg) scale(0);
+  font-family: 'Special Elite', cursive;
+  font-size: 80px;
+  color: var(--stamp-red);
+  text-shadow: 0 0 30px rgba(192,57,43,0.5);
+  letter-spacing: 10px;
+  z-index: 9500;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.denied-stamp.show {
+  animation: stampSlam 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes stampSlam {
+  0% { transform: translate(-50%, -50%) rotate(-20deg) scale(3); opacity: 0; }
+  50% { transform: translate(-50%, -50%) rotate(-20deg) scale(0.9); opacity: 1; }
+  70% { transform: translate(-50%, -50%) rotate(-20deg) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(-20deg) scale(1); opacity: 0; }
+}
+
+/* Secret dance mode */
+body.dance-mode {
+  animation: danceColors 0.5s infinite;
+}
+
+@keyframes danceColors {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+body.dance-mode .the-button {
+  animation: danceButton 0.3s infinite alternate;
+}
+
+@keyframes danceButton {
+  from { transform: rotate(-10deg) scale(1.1); }
+  to { transform: rotate(10deg) scale(0.9); }
+}
+
+/* Thermal mode */
+body.thermal-mode {
+  filter: saturate(3) contrast(1.5);
+}
+
+body.thermal-mode .the-button .btn-top {
+  background: radial-gradient(circle at 35% 35%, #ff0, #f00, #0ff);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="govt-seal">🖱️</div>
+  <h1>International Bureau of<br>Button Clicking Certification</h1>
+  <div class="subtitle">Est. 1847 · "Click Responsibly" · Form BC-7042-A</div>
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>⚠️ NATIONAL CLICK THREAT LEVEL: ELEVATED</span>
+    <span>📋 FORM BC-7042 DEADLINE EXTENDED TO NEVER</span>
+    <span>🏛️ UNAUTHORIZED CLICKING IS A FEDERAL OFFENSE</span>
+    <span>📊 GLOBAL CLICK ECONOMY UP 340% THIS QUARTER</span>
+    <span>🔒 REMINDER: YOUR CLICKS ARE BEING MONITORED</span>
+    <span>🎖️ EMPLOYEE OF THE MONTH: BUTTON #47</span>
+    <span>⚠️ NATIONAL CLICK THREAT LEVEL: ELEVATED</span>
+    <span>📋 FORM BC-7042 DEADLINE EXTENDED TO NEVER</span>
+    <span>🏛️ UNAUTHORIZED CLICKING IS A FEDERAL OFFENSE</span>
+    <span>📊 GLOBAL CLICK ECONOMY UP 340% THIS QUARTER</span>
+    <span>🔒 REMINDER: YOUR CLICKS ARE BEING MONITORED</span>
+    <span>🎖️ EMPLOYEE OF THE MONTH: BUTTON #47</span>
+  </div>
+</div>
+
+<div class="main-container">
+  
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Total Clicks</div>
+      <div class="stat-value" id="totalClicks">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Clicks/Sec</div>
+      <div class="stat-value" id="clickRate">0.0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Accuracy™</div>
+      <div class="stat-value" id="accuracy">??%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Click Power</div>
+      <div class="stat-value" id="clickPower">1x</div>
+    </div>
+  </div>
+
+  <div class="clearance-badge">
+    <div class="clearance-title">Current Clearance Level</div>
+    <div class="clearance-level" id="clearanceLevel" style="color: #888;">UNCLASSIFIED</div>
+    <div id="clearanceSubtext" style="font-family:'VT323',monospace;font-size:12px;color:#555;">You have not proven your clicking worthiness.</div>
+    <div class="clearance-progress">
+      <div class="clearance-fill" id="clearanceFill" style="width:0%;background:linear-gradient(90deg,#888,#aaa);"></div>
+    </div>
+  </div>
+
+  <div class="warning-tape"></div>
+
+  <div class="button-zone">
+    <div class="button-pedestal">
+      <div class="pedestal-label">⚠️ AUTHORIZED PERSONNEL ONLY ⚠️</div>
+      <button class="the-button" id="mainButton" onclick="handleClick(event)">
+        <div class="btn-side"></div>
+        <div class="btn-top">CLICK</div>
+        <div class="button-ring"></div>
+      </button>
+    </div>
+  </div>
+
+  <div class="fun-facts" id="funFact">
+    <div class="fact-label">📜 Bureau Fun Fact #1</div>
+    The average government employee clicks 4,217 times per day. You're already behind.
+  </div>
+
+  <div class="section-header">Certification Examinations</div>
+
+  <div class="challenges" id="challengeList">
+    <!-- Challenges injected by JS -->
+  </div>
+
+  <div class="warning-tape"></div>
+
+  <div class="section-header">Official Activity Log</div>
+
+  <div class="event-log" id="eventLog">
+    <div class="log-title">► IBCC Monitoring System v4.2.0</div>
+  </div>
+
+  <div class="warning-tape"></div>
+
+  <div class="certificate-zone">
+    <div class="section-header">Official Certification Document</div>
+    <p style="color:var(--bureaucracy-gray);font-family:'Special Elite',cursive;font-size:13px;margin-bottom:15px;">
+      Complete all examinations to receive your legally-meaningless certificate.
+    </p>
+    <div class="trophy-container" id="trophyContainer">
+      <div class="trophy-3d">
+        <div class="cup">🏆</div>
+      </div>
+    </div>
+    <div class="certificate" id="certificate">
+      <div class="watermark">OFFICIAL</div>
+      <h2>🏛️ Certificate of Completion</h2>
+      <div class="cert-subtitle">International Bureau of Button Clicking</div>
+      <div class="cert-name" id="certName">—</div>
+      <div class="cert-body">
+        is hereby recognized as a <b>Certified Professional Button Clicker</b> (CPBC) having demonstrated
+        extraordinary competence in the art of pressing rectangular areas on illuminated screens.
+        This certificate is valid for 0 days and carries absolutely no legal weight in any jurisdiction,
+        real or imagined.
+      </div>
+      <div class="stamp">
+        <div class="stamp-emoji">🦅</div>
+        VERIFIED<br>USELESS
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>IBCC © 1847-∞ · All Rights Reversed</p>
+    <p>This website has been approved by 0 out of 0 regulatory bodies.</p>
+    <p style="margin-top:5px">Powered by bureaucracy and existential dread.</p>
+    <p style="margin-top:10px;color:#444;">[ Press 'D' for Dance Mode · 'T' for Thermal Vision · 'S' for Secret ]</p>
+  </div>
+</div>
+
+<!-- Combo display -->
+<div class="combo-display" id="comboDisplay"></div>
+
+<!-- Achievement popup -->
+<div class="achievement-popup" id="achievementPopup">
+  <div class="ach-icon" id="achIcon">🎖️</div>
+  <div>
+    <div class="ach-text">Achievement Unlocked</div>
+    <div class="ach-name" id="achName">—</div>
+  </div>
+</div>
+
+<!-- Denied stamp -->
+<div class="denied-stamp" id="deniedStamp">DENIED</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let totalClicks = 0;
+let combo = 0;
+let comboTimer = null;
+let maxCombo = 0;
+let clickTimes = [];
+let challengesCompleted = 0;
+let achievements = [];
+let clickPower = 1;
+let accuracy = null;
+let danceMode = false;
+let thermalMode = false;
+
+const CLEARANCE_LEVELS = [
+  { name: 'UNCLASSIFIED', color: '#888', min: 0 },
+  { name: 'CONFIDENTIAL', color: '#4ecdc4', min: 10 },
+  { name: 'SECRET', color: '#45b7d1', min: 50 },
+  { name: 'TOP SECRET', color: '#f9ca24', min: 150 },
+  { name: 'COSMIC TOP SECRET', color: '#f0932b', min: 400 },
+  { name: 'ULTRA MEGA SECRET', color: '#eb4d4b', min: 800 },
+  { name: 'BEYOND CLASSIFICATION', color: '#e056fd', min: 1500 },
+  { name: 'CLICK DEITY', color: '#39ff14', min: 3000 },
+];
+
+const FUN_FACTS = [
+  "The average government employee clicks 4,217 times per day. You're already behind.",
+  "In 1998, a button-clicking championship was held in Duluth, MN. Nobody came.",
+  "The world record for fastest button click is 0.00002 seconds, set by a malfunctioning robot.",
+  "IBCC agents are stationed in 47 countries, monitoring click quality worldwide.",
+  "A single misclick in 1987 accidentally ordered 40,000 rubber ducks for the Pentagon.",
+  "This button has been clicked by 0 real people. You might be the first. Or you might not exist.",
+  "The Bureau's annual budget is $0.00, which is still more than our results justify.",
+  "Fun fact: This fact is not fun. Filing a complaint requires Form FF-001 in triplicate.",
+  "Your clicking data is being stored on a floppy disk somewhere in a basement.",
+  "The IBCC's motto was 'Click First, Ask Questions Never' until legal made us change it.",
+  "Did you know? Every 60 seconds in Africa, a minute passes. This has nothing to do with clicking.",
+  "The Bureau's top agent once clicked a button so hard it became two buttons.",
+];
+
+const CHALLENGES = [
+  {
+    id: 'speed',
+    name: 'EXAM 1: Speed Clicking Qualification',
+    desc: 'Click 20 times in 5 seconds to prove you are not, in fact, a sloth.',
+    unlockAt: 0,
+    completed: false,
+  },
+  {
+    id: 'precision',
+    name: 'EXAM 2: Precision Click Assessment',
+    desc: 'Hit 5 shrinking targets. Missing is a federal offense (not really).',
+    unlockAt: 20,
+    completed: false,
+  },
+  {
+    id: 'patience',
+    name: 'EXAM 3: Patience Endurance Trial',
+    desc: 'Hold the button for exactly 7 seconds. Not 6. Not 8. Seven.',
+    unlockAt: 75,
+    completed: false,
+  },
+  {
+    id: 'rhythm',
+    name: 'EXAM 4: Rhythmic Click Synchronization',
+    desc: 'Click in sync with the pulse. Prove you have rhythm (or fake it).',
+    unlockAt: 150,
+    completed: false,
+  },
+  {
+    id: 'morse',
+    name: 'EXAM 5: Morse Code Transmission',
+    desc: 'Transmit "SOS" in Morse code using only your clicking prowess.',
+    unlockAt: 300,
+    completed: false,
+  },
+  {
+    id: 'trust',
+    name: 'FINAL EXAM: The Trust Exercise',
+    desc: 'Do NOT click the button. For 10 seconds. We dare you.',
+    unlockAt: 500,
+    completed: false,
+  },
+];
+
+const ACHIEVEMENT_LIST = [
+  { id: 'first', name: 'First Click!', icon: '🐣', condition: () => totalClicks >= 1 },
+  { id: 'ten', name: 'Double Digits', icon: '🔟', condition: () => totalClicks >= 10 },
+  { id: 'fifty', name: 'Half Century', icon: '🎯', condition: () => totalClicks >= 50 },
+  { id: 'hundred', name: 'Centurion Clicker', icon: '💯', condition: () => totalClicks >= 100 },
+  { id: 'fivehundred', name: 'Click Enthusiast', icon: '🔥', condition: () => totalClicks >= 500 },
+  { id: 'thousand', name: 'Grand Master Clicker', icon: '👑', condition: () => totalClicks >= 1000 },
+  { id: 'combo5', name: 'Combo Starter', icon: '⚡', condition: () => maxCombo >= 5 },
+  { id: 'combo10', name: 'Combo King', icon: '🌟', condition: () => maxCombo >= 10 },
+  { id: 'combo20', name: 'UNSTOPPABLE', icon: '💀', condition: () => maxCombo >= 20 },
+  { id: 'speed_done', name: 'Speed Demon', icon: '⚡', condition: () => CHALLENGES[0].completed },
+  { id: 'precision_done', name: 'Sharpshooter', icon: '🎯', condition: () => CHALLENGES[1].completed },
+  { id: 'patience_done', name: 'Zen Master', icon: '🧘', condition: () => CHALLENGES[2].completed },
+  { id: 'all_done', name: 'CERTIFIED CLICKER', icon: '🏆', condition: () => challengesCompleted >= 6 },
+];
+
+// ===== PARTICLES =====
+const PARTICLES = ['✨','⭐','💥','🔥','💫','🌟','⚡','💢','👆','🖱️','👇','☝️','✊','👊'];
+
+function spawnParticle(x, y) {
+  const el = document.createElement('div');
+  el.className = 'click-particle';
+  el.textContent = PARTICLES[Math.floor(Math.random() * PARTICLES.length)];
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  const angle = Math.random() * Math.PI * 2;
+  const dist = 60 + Math.random() * 80;
+  el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+  el.style.setProperty('--dy', Math.sin(angle) * dist - 40 + 'px');
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+// ===== CONFETTI =====
+function spawnConfetti(count = 50) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = '-10px';
+    el.style.background = ['#ff6b6b','#4ecdc4','#45b7d1','#f9ca24','#f0932b','#e056fd','#39ff14','#ff3838'][Math.floor(Math.random() * 8)];
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    el.style.width = (5 + Math.random() * 10) + 'px';
+    el.style.height = (5 + Math.random() * 10) + 'px';
+    el.style.animationDuration = (2 + Math.random() * 2) + 's';
+    el.style.animationDelay = Math.random() * 0.5 + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+// ===== LOG =====
+function addLog(msg, type = '') {
+  const log = document.getElementById('eventLog');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry ' + type;
+  const now = new Date();
+  const ts = now.toLocaleTimeString();
+  entry.innerHTML = `<span class="timestamp">[${ts}]</span> ${msg}`;
+  log.appendChild(entry);
+  log.scrollTop = log.scrollHeight;
+}
+
+// ===== ACHIEVEMENT =====
+function checkAchievements() {
+  ACHIEVEMENT_LIST.forEach(a => {
+    if (!achievements.includes(a.id) && a.condition()) {
+      achievements.push(a.id);
+      showAchievement(a.icon, a.name);
+      addLog(`🎖️ ACHIEVEMENT: ${a.name}`, 'success');
+    }
+  });
+}
+
+function showAchievement(icon, name) {
+  const popup = document.getElementById('achievementPopup');
+  document.getElementById('achIcon').textContent = icon;
+  document.getElementById('achName').textContent = name;
+  popup.classList.add('show');
+  setTimeout(() => popup.classList.remove('show'), 3000);
+}
+
+// ===== UPDATE UI =====
+function updateUI() {
+  document.getElementById('totalClicks').textContent = totalClicks;
+  
+  // Click rate
+  const now = Date.now();
+  clickTimes = clickTimes.filter(t => now - t < 1000);
+  document.getElementById('clickRate').textContent = clickTimes.length.toFixed(1);
+  
+  // Accuracy (completely made up)
+  if (totalClicks > 0) {
+    accuracy = Math.min(99.7, 50 + Math.log(totalClicks) * 10 + Math.random() * 5);
+    document.getElementById('accuracy').textContent = accuracy.toFixed(1) + '%';
+  }
+  
+  // Click power
+  clickPower = 1 + Math.floor(totalClicks / 100);
+  document.getElementById('clickPower').textContent = clickPower + 'x';
+  
+  // Clearance level
+  let currentLevel = CLEARANCE_LEVELS[0];
+  let nextLevel = CLEARANCE_LEVELS[1];
+  for (let i = CLEARANCE_LEVELS.length - 1; i >= 0; i--) {
+    if (totalClicks >= CLEARANCE_LEVELS[i].min) {
+      currentLevel = CLEARANCE_LEVELS[i];
+      nextLevel = CLEARANCE_LEVELS[i + 1] || null;
+      break;
+    }
+  }
+  
+  const lvlEl = document.getElementById('clearanceLevel');
+  lvlEl.textContent = currentLevel.name;
+  lvlEl.style.color = currentLevel.color;
+  
+  if (nextLevel) {
+    const progress = ((totalClicks - currentLevel.min) / (nextLevel.min - currentLevel.min)) * 100;
+    document.getElementById('clearanceFill').style.width = Math.min(100, progress) + '%';
+    document.getElementById('clearanceFill').style.background = `linear-gradient(90deg, ${currentLevel.color}, ${nextLevel.color})`;
+    document.getElementById('clearanceSubtext').textContent = `${nextLevel.min - totalClicks} clicks to ${nextLevel.name}`;
+  } else {
+    document.getElementById('clearanceFill').style.width = '100%';
+    document.getElementById('clearanceFill').style.background = `linear-gradient(90deg, ${currentLevel.color}, #fff)`;
+    document.getElementById('clearanceSubtext').textContent = 'Maximum clearance achieved. The universe trembles.';
+  }
+  
+  // Update challenges
+  renderChallenges();
+  
+  // Fun fact rotation
+  if (totalClicks % 25 === 0 && totalClicks > 0) {
+    const factEl = document.getElementById('funFact');
+    const idx = Math.floor(Math.random() * FUN_FACTS.length);
+    factEl.innerHTML = `<div class="fact-label">📜 Bureau Fun Fact #${totalClicks / 25 + 1}</div>${FUN_FACTS[idx]}`;
+  }
+  
+  checkAchievements();
+}
+
+// ===== MAIN CLICK =====
+function handleClick(e) {
+  totalClicks++;
+  clickTimes.push(Date.now());
+  
+  // Particles
+  const rect = e.target.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 3 + Math.min(combo, 10); i++) {
+    spawnParticle(cx + (Math.random() - 0.5) * 40, cy + (Math.random() - 0.5) * 40);
+  }
+  
+  // Combo
+  combo++;
+  if (combo > maxCombo) maxCombo = combo;
+  clearTimeout(comboTimer);
+  comboTimer = setTimeout(() => {
+    if (combo >= 5) addLog(`Combo ended at ${combo}x!`, 'warning');
+    combo = 0;
+    document.getElementById('comboDisplay').classList.remove('show');
+  }, 800);
+  
+  if (combo >= 3) {
+    const comboEl = document.getElementById('comboDisplay');
+    comboEl.textContent = combo + 'x';
+    comboEl.classList.add('show');
+    comboEl.style.animation = 'none';
+    comboEl.offsetHeight;
+    comboEl.style.animation = 'comboPop 0.3s ease-out';
+  }
+  
+  // Random events
+  if (Math.random() < 0.03) {
+    const msgs = [
+      "⚠️ ALERT: Suspicious clicking pattern detected!",
+      "🔍 Your click has been flagged for review by the Bureau.",
+      "📎 It looks like you're trying to click. Would you like help?",
+      "🚨 UNAUTHORIZED CLICK VELOCITY DETECTED",
+      "💾 Click data backed up to floppy disk #4,827",
+      "🕵️ Agent #404 is now monitoring this session",
+      "📋 Form CL-99 has been auto-filed on your behalf",
+      "⚡ CRITICAL: Click buffer approaching capacity!",
+    ];
+    addLog(msgs[Math.floor(Math.random() * msgs.length)], 'warning');
+  }
+  
+  // Milestone logs
+  const milestones = [1, 10, 25, 50, 100, 200, 500, 1000, 2000, 5000];
+  if (milestones.includes(totalClicks)) {
+    addLog(`🎉 MILESTONE: ${totalClicks} total clicks registered!`, 'success');
+    spawnConfetti(20);
+  }
+  
+  // Random denied stamp
+  if (Math.random() < 0.01 && totalClicks > 20) {
+    showDenied();
+  }
+  
+  updateUI();
+}
+
+function showDenied() {
+  const stamp = document.getElementById('deniedStamp');
+  stamp.classList.add('show');
+  addLog('❌ ACCESS DENIED. Just kidding. Or are we?', 'error');
+  setTimeout(() => stamp.classList.remove('show'), 1500);
+}
+
+// ===== CHALLENGES =====
+function renderChallenges() {
+  const container = document.getElementById('challengeList');
+  container.innerHTML = '';
+  
+  CHALLENGES.forEach((ch, i) => {
+    const card = document.createElement('div');
+    card.className = 'challenge-card';
+    
+    if (ch.completed) {
+      card.classList.add('completed');
+    } else if (totalClicks < ch.unlockAt) {
+      card.classList.add('locked');
+    }
+    
+    card.innerHTML = `
+      <div class="challenge-name">${ch.name}</div>
+      <div class="challenge-desc">${ch.desc}</div>
+      ${!ch.completed && totalClicks >= ch.unlockAt ? 
+        `<button class="challenge-btn" onclick="startChallenge('${ch.id}')">BEGIN EXAMINATION</button>` 
+        : ''}
+      ${!ch.completed && totalClicks < ch.unlockAt ? 
+        `<div style="font-family:'VT323',monospace;font-size:12px;color:#555;margin-top:8px;">Requires ${ch.unlockAt} clicks to unlock</div>` 
+        : ''}
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ===== MODAL =====
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+// ===== CHALLENGE: SPEED =====
+function startChallenge(id) {
+  switch(id) {
+    case 'speed': startSpeedChallenge(); break;
+    case 'precision': startPrecisionChallenge(); break;
+    case 'patience': startPatienceChallenge(); break;
+    case 'rhythm': startRhythmChallenge(); break;
+    case 'morse': startMorseChallenge(); break;
+    case 'trust': startTrustChallenge(); break;
+  }
+}
+
+function startSpeedChallenge() {
+  let count = 0;
+  let timeLeft = 5;
+  let started = false;
+  let interval;
+  
+  openModal(`
+    <h2>⚡ Speed Clicking Qualification</h2>
+    <p style="color:var(--bureaucracy-gray)">Click the button 20 times in 5 seconds.</p>
+    <div class="timer-display" id="speedTimer">5.0</div>
+    <button class="speed-btn" id="speedBtn">0</button>
+    <p style="font-family:'VT323',monospace;color:#555;font-size:14px;margin-top:10px;">Target: 20 clicks</p>
+  `);
+  
+  document.getElementById('speedBtn').addEventListener('click', function handler() {
+    if (!started) {
+      started = true;
+      interval = setInterval(() => {
+        timeLeft -= 0.1;
+        document.getElementById('speedTimer').textContent = Math.max(0, timeLeft).toFixed(1);
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          document.getElementById('speedBtn').removeEventListener('click', handler);
+          if (count >= 20) {
+            completeChallenge('speed');
+            document.getElementById('speedTimer').textContent = '✅';
+            document.getElementById('speedTimer').style.color = 'var(--neon-green)';
+          } else {
+            document.getElementById('speedTimer').textContent = '❌';
+            addLog(`Speed test failed: ${count}/20 clicks`, 'error');
+          }
+        }
+      }, 100);
+    }
+    count++;
+    totalClicks++;
+    clickTimes.push(Date.now());
+    document.getElementById('speedBtn').textContent = count;
+    updateUI();
+  });
+}
+
+// ===== CHALLENGE: PRECISION =====
+function startPrecisionChallenge() {
+  let hits = 0;
+  let misses = 0;
+  const needed = 5;
+  
+  openModal(`
+    <h2>🎯 Precision Click Assessment</h2>
+    <p style="color:var(--bureaucracy-gray)">Click the shrinking targets. 5 hits needed.</p>
+    <p style="font-family:'VT323',monospace;color:var(--neon-green);" id="precisionScore">Hits: 0 / 5 · Misses: 0</p>
+    <div class="precision-area" id="precisionArea"></div>
+  `);
+  
+  const area = document.getElementById('precisionArea');
+  
+  area.addEventListener('click', function(e) {
+    if (e.target === area) {
+      misses++;
+      document.getElementById('precisionScore').textContent = `Hits: ${hits} / 5 · Misses: ${misses}`;
+      area.classList.add('shake');
+      setTimeout(() => area.classList.remove('shake'), 500);
+      addLog('Precision miss! The Bureau is disappointed.', 'error');
+      if (misses >= 10) {
+        addLog('Precision test FAILED: Too many misses.', 'error');
+        closeModal();
+      }
+    }
+  });
+  
+  function spawnTarget() {
+    if (hits >= needed) return;
+    const size = Math.max(20, 60 - hits * 8);
+    const target = document.createElement('div');
+    target.className = 'precision-target';
+    target.style.width = size + 'px';
+    target.style.height = size + 'px';
+    
+    const areaRect = area.getBoundingClientRect();
+    target.style.left = Math.random() * (areaRect.width - size - 10) + 'px';
+    target.style.top = Math.random() * (areaRect.height - size - 10) + 'px';
+    
+    target.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hits++;
+      totalClicks++;
+      clickTimes.push(Date.now());
+      target.remove();
+      document.getElementById('precisionScore').textContent = `Hits: ${hits} / 5 · Misses: ${misses}`;
+      updateUI();
+      
+      if (hits >= needed) {
+        completeChallenge('precision');
+        document.getElementById('precisionScore').textContent = '✅ PERFECT PRECISION';
+        document.getElementById('precisionScore').style.color = 'var(--neon-green)';
+      } else {
+        setTimeout(spawnTarget, 300);
+      }
+    });
+    
+    area.appendChild(target);
+    
+    // Auto-remove after timeout
+    setTimeout(() => {
+      if (target.parentNode) {
+        target.remove();
+        misses++;
+        document.getElementById('precisionScore').textContent = `Hits: ${hits} / 5 · Misses: ${misses}`;
+        if (misses < 10 && hits < needed) spawnTarget();
+      }
+    }, 2500 - hits * 200);
+  }
+  
+  spawnTarget();
+}
+
+// ===== CHALLENGE: PATIENCE =====
+function startPatienceChallenge() {
+  let holding = false;
+  let elapsed = 0;
+  let interval;
+  
+  openModal(`
+    <h2>🧘 Patience Endurance Trial</h2>
+    <p style="color:var(--bureaucracy-gray)">Hold the button for exactly 7.0 seconds. ±0.5s tolerance.</p>
+    <div class="patience-bar">
+      <div class="patience-fill" id="patienceFill"></div>
+    </div>
+    <div class="patience-text" id="patienceText">Press and hold...</div>
+    <button class="speed-btn" id="patienceBtn" style="width:200px;border-radius:12px;height:70px;font-size:16px;">HOLD ME</button>
+  `);
+  
+  const btn = document.getElementById('patienceBtn');
+  
+  btn.addEventListener('mousedown', startHold);
+  btn.addEventListener('touchstart', (e) => { e.preventDefault(); startHold(); });
+  btn.addEventListener('mouseup', endHold);
+  btn.addEventListener('touchend', endHold);
+  btn.addEventListener('mouseleave', endHold);
+  
+  function startHold() {
+    if (holding) return;
+    holding = true;
+    elapsed = 0;
+    interval = setInterval(() => {
+      elapsed += 0.1;
+      const pct = (elapsed / 10) * 100;
+      document.getElementById('patienceFill').style.width = pct + '%';
+      document.getElementById('patienceText').textContent = elapsed.toFixed(1) + 's';
+      
+      if (elapsed >= 10) {
+        endHold();
+        addLog('Patience test failed: Held too long!', 'error');
+      }
+    }, 100);
+  }
+  
+  function endHold() {
+    if (!holding) return;
+    holding = false;
+    clearInterval(interval);
+    totalClicks++;
+    clickTimes.push(Date.now());
+    updateUI();
+    
+    if (Math.abs(elapsed - 7.0) <= 0.5) {
+      completeChallenge('patience');
+      document.getElementById('patienceText').textContent = `✅ ${elapsed.toFixed(1)}s - PERFECT!`;
+      document.getElementById('patienceText').style.color = 'var(--neon-green)';
+    } else {
+      document.getElementById('patienceText').textContent = `❌ ${elapsed.toFixed(1)}s - Need 7.0s (±0.5)`;
+      document.getElementById('patienceText').style.color = 'var(--stamp-red)';
+      addLog(`Patience test: ${elapsed.toFixed(1)}s (needed 7.0 ±0.5)`, 'error');
+    }
+  }
+}
+
+// ===== CHALLENGE: RHYTHM =====
+function startRhythmChallenge() {
+  let beatCount = 0;
+  let score = 0;
+  let active = false;
+  const bpm = 100;
+  const beatInterval = 60000 / bpm;
+  let nextBeat = 0;
+  let beats = 0;
+  const totalBeats = 10;
+  let beatTimer;
+  let clickAllowed = true;
+  
+  openModal(`
+    <h2>🥁 Rhythmic Click Synchronization</h2>
+    <p style="color:var(--bureaucracy-gray)">Click when the circle lights up. Stay on beat!</p>
+    <div class="rhythm-indicator off" id="rhythmLight"></div>
+    <div class="rhythm-score" id="rhythmScore">Score: 0 / 10</div>
+    <button class="challenge-btn" id="rhythmStart" onclick="document.getElementById('rhythmStart').style.display='none'; startRhythm();">START RHYTHM</button>
+  `);
+  
+  window.startRhythm = function() {
+    const light = document.getElementById('rhythmLight');
+    let beat = 0;
+    
+    function doBeat() {
+      if (beat >= totalBeats) {
+        if (score >= 6) {
+          completeChallenge('rhythm');
+          document.getElementById('rhythmScore').textContent = `✅ ${score}/10 - RHYTHMIC!`;
+        } else {
+          document.getElementById('rhythmScore').textContent = `❌ ${score}/10 - Need 6+`;
+          addLog(`Rhythm test failed: ${score}/10`, 'error');
+        }
+        return;
+      }
+      
+      light.className = 'rhythm-indicator on';
+      clickAllowed = true;
+      
+      light.onclick = function() {
+        if (clickAllowed) {
+          score++;
+          clickAllowed = false;
+          totalClicks++;
+          clickTimes.push(Date.now());
+          document.getElementById('rhythmScore').textContent = `Score: ${score} / 10`;
+          light.style.borderColor = 'var(--neon-green)';
+          updateUI();
+        }
+      };
+      
+      setTimeout(() => {
+        light.className = 'rhythm-indicator off';
+        light.style.borderColor = 'var(--gold)';
+        clickAllowed = false;
+        beat++;
+        setTimeout(doBeat, 200 + Math.random() * 300);
+      }, 600);
+    }
+    
+    setTimeout(doBeat, 1000);
+  };
+}
+
+// ===== CHALLENGE: MORSE =====
+function startMorseChallenge() {
+  // SOS = ··· ——— ···
+  let input = '';
+  let pressStart = 0;
+  
+  openModal(`
+    <h2>📡 Morse Code Transmission</h2>
+    <p style="color:var(--bureaucracy-gray)">Transmit "SOS": Short Short Short - Long Long Long - Short Short Short</p>
+    <p style="font-family:'VT323',monospace;color:#555;font-size:12px;">Short press = dot(·) | Long press = dash(—) | Pause = space</p>
+    <div class="morse-display" id="morseDisplay">_</div>
+    <button class="morse-btn" id="morseBtn">TRANSMIT</button>
+    <br>
+    <button class="challenge-btn" style="margin-top:15px;" onclick="checkMorse()">VERIFY TRANSMISSION</button>
+    <button class="challenge-btn" style="margin-top:5px;background:#333;" onclick="document.getElementById('morseDisplay').textContent='_'; window._morseInput='';">CLEAR</button>
+  `);
+  
+  window._morseInput = '';
+  const btn = document.getElementById('morseBtn');
+  let spaceTimer;
+  
+  btn.addEventListener('mousedown', () => { pressStart = Date.now(); clearTimeout(spaceTimer); });
+  btn.addEventListener('touchstart', (e) => { e.preventDefault(); pressStart = Date.now(); clearTimeout(spaceTimer); });
+  
+  function endPress() {
+    if (!pressStart) return;
+    const duration = Date.now() - pressStart;
+    pressStart = 0;
+    totalClicks++;
+    clickTimes.push(Date.now());
+    updateUI();
+    
+    if (duration < 300) {
+      window._morseInput += '·';
+    } else {
+      window._morseInput += '—';
+    }
+    
+    document.getElementById('morseDisplay').textContent = window._morseInput;
+    
+    // Auto-space after pause
+    spaceTimer = setTimeout(() => {
+      window._morseInput += ' ';
+      document.getElementById('morseDisplay').textContent = window._morseInput;
+    }, 800);
+  }
+  
+  btn.addEventListener('mouseup', endPress);
+  btn.addEventListener('touchend', endPress);
+  
+  window.checkMorse = function() {
+    const clean = (window._morseInput || '').trim().replace(/\s+/g, ' ');
+    // SOS = ··· ——— ···
+    const target = '···  ———  ···';
+    const simplified = clean.replace(/\s+/g, ' ');
+    
+    // Be lenient
+    const dots = simplified.split(' ').map(g => g.trim()).filter(Boolean);
+    const isSOS = dots.length === 3 && 
+      dots[0].replace(/[·.]/g, '') === '' && dots[0].length === 3 &&
+      dots[1].replace(/[—\-]/g, '') === '' && dots[1].length === 3 &&
+      dots[2].replace(/[·.]/g, '') === '' && dots[2].length === 3;
+    
+    if (isSOS) {
+      completeChallenge('morse');
+      document.getElementById('morseDisplay').textContent = '✅ SOS RECEIVED';
+      document.getElementById('morseDisplay').style.color = 'var(--neon-green)';
+    } else {
+      document.getElementById('morseDisplay').textContent = '❌ INVALID - TRY AGAIN';
+      document.getElementById('morseDisplay').style.color = 'var(--stamp-red)';
+      addLog(`Morse attempt: "${simplified}" (need: ··· ——— ···)`, 'error');
+      setTimeout(() => {
+        document.getElementById('morseDisplay').textContent = '_';
+        document.getElementById('morseDisplay').style.color = 'var(--neon-green)';
+        window._morseInput = '';
+      }, 2000);
+    }
+  };
+}
+
+// ===== CHALLENGE: TRUST =====
+function startTrustChallenge() {
+  let failed = false;
+  let elapsed = 0;
+  
+  openModal(`
+    <h2>🤝 The Trust Exercise</h2>
+    <p style="color:var(--bureaucracy-gray)">Do NOT click the button below for 10 seconds.<br>We know it's tempting. Don't.</p>
+    <div class="timer-display" id="trustTimer">10.0</div>
+    <button class="speed-btn" id="trustBtn" style="background:rgba(192,57,43,0.3);border-color:var(--stamp-red);">DON'T<br>CLICK</button>
+    <p style="font-family:'VT323',monospace;color:var(--stamp-red);font-size:14px;margin-top:10px;" id="trustTaunt">Resist the urge...</p>
+  `);
+  
+  const taunts = [
+    "Resist the urge...",
+    "Come on, just one little click...",
+    "Nobody's watching... 👀",
+    "The button looks so clickable...",
+    "You KNOW you want to...",
+    "Just hover over it... feel its power...",
+    "Other test subjects all failed at this point...",
+    "Your finger is already moving, isn't it?",
+    "CLICK IT. DO IT. NO WAIT, DON'T.",
+    "Almost there... stay strong...",
+  ];
+  
+  document.getElementById('trustBtn').addEventListener('click', function() {
+    if (!failed) {
+      failed = true;
+      document.getElementById('trustTimer').textContent = '❌';
+      document.getElementById('trustTaunt').textContent = 'YOU CLICKED IT. YOU ABSOLUTE FOOL.';
+      addLog('Trust exercise FAILED. You have trust issues.', 'error');
+      showDenied();
+    }
+  });
+  
+  let tauntIdx = 0;
+  const interval = setInterval(() => {
+    if (failed) { clearInterval(interval); return; }
+    elapsed += 0.1;
+    document.getElementById('trustTimer').textContent = Math.max(0, 10 - elapsed).toFixed(1);
+    
+    if (Math.floor(elapsed) !== Math.floor(elapsed - 0.1)) {
+      document.getElementById('trustTaunt').textContent = taunts[Math.min(tauntIdx, taunts.length - 1)];
+      tauntIdx++;
+    }
+    
+    if (elapsed >= 10) {
+      clearInterval(interval);
+      completeChallenge('trust');
+      document.getElementById('trustTimer').textContent = '✅';
+      document.getElementById('trustTimer').style.color = 'var(--neon-green)';
+      document.getElementById('trustTaunt').textContent = 'INCREDIBLE SELF-CONTROL. You are the chosen one.';
+      document.getElementById('trustTaunt').style.color = 'var(--neon-green)';
+    }
+  }, 100);
+}
+
+// ===== COMPLETE CHALLENGE =====
+function completeChallenge(id) {
+  const ch = CHALLENGES.find(c => c.id === id);
+  if (ch && !ch.completed) {
+    ch.completed = true;
+    challengesCompleted++;
+    addLog(`✅ EXAM PASSED: ${ch.name}`, 'success');
+    spawnConfetti(30);
+    
+    if (challengesCompleted >= 6) {
+      setTimeout(showCertificate, 1500);
+    }
+  }
+  updateUI();
+}
+
+// ===== CERTIFICATE =====
+function showCertificate() {
+  const name = prompt('Enter your name for the certificate (or leave blank for "Anonymous Clicker"):') || 'Anonymous Clicker';
+  document.getElementById('certName').textContent = name;
+  document.getElementById('certificate').classList.add('visible');
+  document.getElementById('trophyContainer').classList.add('visible');
+  spawnConfetti(100);
+  addLog('🏆 ALL EXAMINATIONS COMPLETE. CERTIFICATE ISSUED.', 'success');
+  addLog('📋 This certificate has been filed under Form CERT-000.', 'classified');
+  addLog('🎉 You are now a Certified Professional Button Clicker.', 'success');
+  showAchievement('🏆', 'FULLY CERTIFIED');
+}
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'd' || e.key === 'D') {
+    danceMode = !danceMode;
+    document.body.classList.toggle('dance-mode', danceMode);
+    addLog(danceMode ? '🕺 DANCE MODE ACTIVATED' : '🕺 Dance mode deactivated', danceMode ? 'success' : '');
+  }
+  if (e.key === 't' || e.key === 'T') {
+    thermalMode = !thermalMode;
+    document.body.classList.toggle('thermal-mode', thermalMode);
+    addLog(thermalMode ? '🌡️ THERMAL VISION ENGAGED' : '🌡️ Thermal vision off', thermalMode ? 'warning' : '');
+  }
+  if (e.key === 's' || e.key === 'S') {
+    if (!document.getElementById('modalOverlay').classList.contains('active')) {
+      addLog('🕵️ SECRET: You found the secret key! +50 clicks awarded.', 'classified');
+      totalClicks += 50;
+      spawnConfetti(25);
+      updateUI();
+    }
+  }
+});
+
+// ===== INIT =====
+addLog('System initialized. Awaiting operator input.', 'success');
+addLog('⚠️ NOTICE: All clicks are logged and monitored.', 'warning');
+addLog('Welcome, Unclassified Civilian. Begin clicking.', '');
+renderChallenges();
+updateUI();
+
+// Update CPS display periodically
+setInterval(() => {
+  const now = Date.now();
+  clickTimes = clickTimes.filter(t => now - t < 1000);
+  document.getElementById('clickRate').textContent = clickTimes.length.toFixed(1);
+}, 200);
+</script>
+</body>
+</html>
